@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 
 function Contact() {
   return (
-    <div className="page">
+    <div className="wrap page">
       <Helmet>
         <title>Contact Us | Himas Hotel & Bake House</title>
         <meta
@@ -19,16 +19,16 @@ function Contact() {
       <div className="contact-grid">
         <div className="contact-card">
           <h3>Get in Touch</h3>
-          <p><strong>Phone:</strong> 0672255339</p>
-          <p><strong>WhatsApp:</strong> 0757181903</p>
+          <p><strong>Phone:</strong> <a href="tel:+94672255339">067 225 5339</a></p>
+          <p><strong>WhatsApp:</strong> <a href="https://wa.me/94757181903">075 718 1903 ↗</a></p>
           <p><strong>Address:</strong> 96A Main Street, Palamunai-3</p>
-          <p><strong>Opening Hours:</strong> 3.30 AM - 10.00 PM</p>
+          <p><strong>Opening Hours:</strong> Daily, 3:30 am – 10:00 pm</p>
 
           <a
             href="https://maps.app.goo.gl/PNoFutmzRjkXdjSq9"
             target="_blank"
             rel="noreferrer"
-            className="map-link"
+            className="btn"
           >
             View on Google Maps
           </a>

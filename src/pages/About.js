@@ -1,8 +1,9 @@
+import tea from "../assets/images/tea.jpg";
 import { Helmet } from "react-helmet-async";
 
 function About() {
   return (
-    <div className="page">
+    <div className="wrap page">
       <Helmet>
         <title>About Us | Himas Hotel & Bake House</title>
         <meta
@@ -19,6 +20,7 @@ function About() {
         </p>
       </div>
 
+      <img className="wide" src={tea} alt="Tea at Himas"/> 
       <div className="about-grid">
         <div className="about-card">
           <h3>Who We Are</h3>
@@ -37,10 +39,10 @@ function About() {
         </div>
 
         <div className="about-card">
-          <h3>Our Goal</h3>
+          <h3>Planning a visit?</h3>
           <p>
-            Our goal is to provide tasty food, good service, fair prices, and a
-            welcoming experience for everyone who visits us.
+            Open daily from 3:30 am to 10 pm. Call <a href="tel:+94672255339">067 225 5339</a> to check what’s fresh
+            before you stop by.
           </p>
         </div>
       </div>

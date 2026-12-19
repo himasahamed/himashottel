@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import WhatsAppButton from "./components/WhatsAppButton";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Menu from "./pages/Menu";
@@ -12,14 +11,13 @@ function App() {
   return (
     <BrowserRouter>
       <Navbar />
-      <Routes>
+      <main><Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/contact" element={<Contact />} />
-      </Routes>
+      </Routes></main>
       <Footer />
-      <WhatsAppButton />
     </BrowserRouter>
   );
 }

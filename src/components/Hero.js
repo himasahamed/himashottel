@@ -1,59 +1,24 @@
-import { Link } from "react-router-dom";
+import {useState} from "react";
+import {Link} from "react-router-dom";
+import breakfast from "../assets/images/string-hoppers-and-coconut.jpg";
+import bread from "../assets/images/bread.jpg";
+import tea from "../assets/images/tea.jpg";
 
-function Hero() {
-  return (
-    <section className="hero">
-      <div className="hero-simple">
-        <div className="hero-top-row">
-          <span className="hero-badge">Fresh Food • Breakfast • Bakery • Tea</span>
-          <span className="hero-offer">Open Daily • 3.30 AM – 10.00 PM</span>
-        </div>
-
-        <h1>Himas Hotel & Bake House</h1>
-
-        <p>
-          Enjoy fresh bakery products, tasty breakfast, hot tea, and short eats
-          every day in Palamunai.
-        </p>
-
-        <div className="hero-buttons">
-          <Link to="/menu" className="primary-btn">
-            Explore Menu
-          </Link>
-
-          <Link to="/contact" className="secondary-btn">
-            Contact Us
-          </Link>
-
-          <a
-            href="https://wa.me/94757181903"
-            target="_blank"
-            rel="noreferrer"
-            className="whatsapp-hero-btn"
-          >
-            WhatsApp Order
-          </a>
-        </div>
-
-        <div className="hero-info-strip">
-          <div className="hero-info-box">
-            <h4>Fresh Daily</h4>
-            <p>Bakery items and breakfast made fresh every day.</p>
-          </div>
-
-          <div className="hero-info-box">
-            <h4>Easy Contact</h4>
-            <p>Call us or order quickly through WhatsApp.</p>
-          </div>
-
-          <div className="hero-info-box">
-            <h4>Location</h4>
-            <p>96A Main Street, Palamunai-3</p>
-          </div>
-        </div>
+const slides=[[breakfast,"String hoppers & coconut"],[bread,"Fresh bread"],[tea,"Tea time"]];
+export default function Hero(){
+  const [i,set]=useState(0);
+  return <section className="hero">
+    <img src={slides[i][0]} alt={slides[i][1]}/>
+    <div className="wrap intro">
+      <small>Palamunai · Sri Lanka</small>
+      <h1>Himas Hotel<br/><em>& Bake House</em></h1>
+      <p>Start early with string hoppers and curry. Come back for warm bread, crispy rolls and a cup of milk tea.</p>
+      <Link className="btn gold" to="/menu">Explore menu →</Link>
+      <Link className="visit" to="/contact">Find us ↗</Link>
+      <div className="slides"><span aria-live="polite">0{i+1}　/　03　 ·　 {slides[i][1]}</span>
+        <button aria-label="Previous photo" onClick={()=>set((i+2)%3)}>←</button>
+        <button aria-label="Next photo" onClick={()=>set((i+1)%3)}>→</button>
       </div>
-    </section>
-  );
+    </div>
+  </section>
 }
-
-export default Hero;
